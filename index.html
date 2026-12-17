@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Ibrahim - Portofolio Digital, Jasa Pembuatan Website &amp; Training
+      Pemrograman
+    </title>
+
+    <!-- Meta SEO -->
+    <meta
+      name="description"
+      content="Portofolio Digital Ibrahim - Mahasiswa Teknik Informatika Universitas Pamulang, Full Stack Web &amp; Mobile Developer serta Trainer Pemrograman."
+    />
+    <meta
+      name="keywords"
+      content="Portofolio Ibrahim, Universitas Pamulang, Jasa Pembuatan Website, Training Laravel, Fullstack Developer Indonesia"
+    />
+    <meta name="author" content="Ibrahim" />
+    <link rel="icon" href="./favicon.ico" type="image/x-icon" />
+
+    <!-- Google Fonts & Icons CDN -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Stylesheet Utama -->
+    <link rel="stylesheet" href="./style/style.css" />
+  </head>
+  <body>
+    <!-- 1. Fixed Top Header -->
+    <header class="fixed-header" id="site-header">
+      <div class="header-brand">
+        <button
+          type="button"
+          class="brand-toggle-btn"
+          id="sidebar-toggle-btn"
+          aria-label="Buka Menu Sidebar"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <a href="#carousel-banner-wrapper" class="brand-logo">
+          <div class="brand-badge-icon">
+            <i class="fa-solid fa-code"></i>
+          </div>
+          <span id="header-brand-name">IBRAHIM</span>
+        </a>
+
+        <div class="brand-status-tag">
+          <span class="status-dot"></span>
+          <span id="header-status-text"
+            >Tersedia untuk Jasa &amp; Training</span
+          >
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a
+          id="header-wa-btn"
+          href="https://wa.me/6287799107735"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-header-contact"
+        >
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>Konsultasi Cepat</span>
+        </a>
+
+        <a
+          id="header-github-btn"
+          href="https://github.com/betawidesign007"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-header-cms"
+        >
+          <i class="fa-brands fa-github"></i>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 2. Left Sidebar Navigation -->
+    <aside class="left-sidebar" id="left-sidebar">
+      <div>
+        <div class="sidebar-profile">
+          <div class="profile-avatar-wrapper">
+            <img
+              id="sidebar-avatar-img"
+              src="./assets/avatar.jpg"
+              alt="Foto Ibrahim"
+              class="profile-avatar-img"
+            />
+            <span class="profile-avatar-badge" title="Status Online"></span>
+          </div>
+          <h2 class="profile-name" id="sidebar-profile-name">Ibrahim</h2>
+          <p class="profile-title" id="sidebar-profile-title">
+            Mahasiswa Teknik Informatika Universitas Pamulang
+          </p>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-category-label">Menu Utama</div>
+          <ul class="sidebar-menu">
+            <li class="menu-item active">
+              <a href="#carousel-banner-wrapper">
+                <i class="fa-solid fa-house menu-icon"></i>
+                <span>Beranda Utama</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="#cv-section">
+                <i class="fa-solid fa-id-card menu-icon"></i>
+                <span>Profil &amp; CV Digital</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="#layanan-section">
+                <i class="fa-solid fa-briefcase menu-icon"></i>
+                <span>Jasa Website &amp; Training</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="nav-category-label">Portofolio &amp; Media</div>
+          <ul class="sidebar-menu">
+            <li class="menu-item">
+              <a href="#dokumentasi-section">
+                <i class="fa-solid fa-folder-open menu-icon"></i>
+                <span>Card Dokumentasi</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="#video-section">
+                <i class="fa-solid fa-play-circle menu-icon"></i>
+                <span>Card Video Showcase</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="#testimoni-section">
+                <i class="fa-solid fa-comments menu-icon"></i>
+                <span>Apa Kata Mereka</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="nav-category-label">Koneksi</div>
+          <ul class="sidebar-menu">
+            <li class="menu-item">
+              <a href="#kontak-section">
+                <i class="fa-solid fa-map-location-dot menu-icon"></i>
+                <span>Maps &amp; Kontak</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-cta-box">
+          <p>
+            <i class="fa-solid fa-lightbulb" style="color: #fbbf24"></i> Butuh
+            Website Cepat &amp; Berkualitas?
+          </p>
+          <a
+            id="sidebar-wa-cta"
+            href="https://wa.me/6287799107735"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sidebar-cta-btn"
+          >
+            Mulai Diskusi Proyek
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 3. Main Content Area -->
+    <main class="main-wrapper">
+      <div class="content-container">
+        <!-- Section 1: Slide Banner Carousel Interaktif -->
+        <section class="carousel-section" id="carousel-banner-wrapper">
+          <div class="carousel-container" id="mainCarousel">
+            <div id="carousel-slides-container"></div>
+
+            <button
+              type="button"
+              class="carousel-btn prev-btn"
+              id="carousel-prev-btn"
+              aria-label="Slide Sebelumnya"
+            >
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button
+              type="button"
+              class="carousel-btn next-btn"
+              id="carousel-next-btn"
+              aria-label="Slide Selanjutnya"
+            >
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <div class="carousel-indicators" id="carousel-dots-container"></div>
+          </div>
+        </section>
+
+        <!-- Section 2: Profil & CV Digital -->
+        <section class="section-block" id="cv-section">
+          <div class="section-header-center">
+            <span class="section-pill-badge">
+              <i class="fa-solid fa-id-card"></i> Curriculum Vitae Digital
+            </span>
+            <h2 class="section-title">Profil &amp; Pengalaman Profesional</h2>
+            <p class="section-subtitle" id="cv-bio-summary"></p>
+          </div>
+
+          <!-- Header Profil CV -->
+          <div class="cv-hero-card">
+            <div class="cv-profile-grid">
+              <div class="cv-large-avatar-box">
+                <img
+                  id="cv-avatar-img"
+                  src="./assets/avatar.jpg"
+                  alt="Ibrahim"
+                  class="cv-large-avatar"
+                />
+                <span
+                  class="cv-verified-badge"
+                  title="Pengembang Terverifikasi"
+                >
+                  <i class="fa-solid fa-check"></i>
+                </span>
+              </div>
+
+              <div class="cv-profile-info">
+                <h1 id="cv-profile-name">Ibrahim</h1>
+                <div class="cv-profile-role" id="cv-profile-role"></div>
+                <div class="cv-contact-chips" id="cv-contact-chips"></div>
+              </div>
+
+              <div class="cv-hero-actions">
+                <a
+                  href="#kontak-section"
+                  class="btn-carousel-primary"
+                  style="padding: 11px 20px; font-size: 0.9rem"
+                >
+                  <i class="fa-solid fa-paper-plane"></i> Rekrut / Hubungi
+                </a>
+                <a
+                  id="cv-download-btn"
+                  href="./assets/CV_Portofolio_Ibrahim.doc"
+                  download
+                  class="btn-cv-download"
+                  style="
+                    background: rgba(59, 130, 246, 0.15);
+                    border-color: #3b82f6;
+                    color: #93c5fd;
+                  "
+                  title="Unduh File CV Portofolio Lengkap Format .doc Word"
+                >
+                  <i class="fa-solid fa-file-word"></i> Unduh CV (.doc)
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Statistik Kunci -->
+          <div class="cv-stats-row" id="cv-stats-row"></div>
+
+          <!-- 2 Kolom: Pengalaman Kerja, Pendidikan, Keahlian & Sertifikasi -->
+          <div class="cv-body-grid">
+            <div>
+              <div class="cv-card-box">
+                <div class="cv-box-header">
+                  <i class="fa-solid fa-briefcase"></i>
+                  <h3>Pengalaman Kerja &amp; Karir</h3>
+                </div>
+                <div class="timeline-list" id="cv-experiences-list"></div>
+              </div>
+
+              <div class="cv-card-box">
+                <div class="cv-box-header">
+                  <i class="fa-solid fa-graduation-cap"></i>
+                  <h3>Riwayat Pendidikan</h3>
+                </div>
+                <div id="cv-educations-list"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="cv-card-box">
+                <div class="cv-box-header">
+                  <i class="fa-solid fa-gears"></i>
+                  <h3>Keahlian Teknis &amp; Tools</h3>
+                </div>
+                <div id="cv-skills-list"></div>
+              </div>
+
+              <div class="cv-card-box">
+                <div class="cv-box-header">
+                  <i class="fa-solid fa-certificate"></i>
+                  <h3>Sertifikasi Profesional</h3>
+                </div>
+                <div id="cv-certifications-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Layanan Jasa Pembuatan Website & Training -->
+        <section class="section-block" id="layanan-section">
+          <div class="section-header-center">
+            <span class="section-pill-badge">
+              <i class="fa-solid fa-briefcase"></i> Penawaran Jasa &amp; Edukasi
+            </span>
+            <h2 class="section-title">Layanan Profesional &amp; Pelatihan</h2>
+            <p class="section-subtitle">
+              Solusi digital komprehensif mulai dari perancangan website bisnis
+              hingga bimbingan intensif bagi Anda yang ingin menjadi programmer
+              web handal.
+            </p>
+          </div>
+
+          <div class="services-filter-tabs">
+            <button
+              type="button"
+              class="service-tab-btn active"
+              data-filter="all"
+            >
+              <i class="fa-solid fa-layer-group"></i> Semua Layanan
+            </button>
+            <button type="button" class="service-tab-btn" data-filter="website">
+              <i class="fa-solid fa-laptop-code"></i> Jasa Pembuatan Website
+            </button>
+            <button
+              type="button"
+              class="service-tab-btn"
+              data-filter="training"
+            >
+              <i class="fa-solid fa-graduation-cap"></i> Training Pemrograman
+            </button>
+          </div>
+
+          <div class="services-cards-grid" id="servicesGrid"></div>
+        </section>
+
+        <!-- Section 4: Card Dokumentasi Proyek -->
+        <section class="section-block" id="dokumentasi-section">
+          <div class="section-header-center">
+            <span class="section-pill-badge">
+              <i class="fa-solid fa-folder-open"></i> Galeri Portofolio Proyek
+            </span>
+            <h2 class="section-title">Dokumentasi Proyek Pilihan</h2>
+            <p class="section-subtitle">
+              Kumpulan dokumentasi teknis sistem informasi, platform web kustom,
+              dan website komersial yang telah selesai saya rancang dan rilis ke
+              produksi.
+            </p>
+          </div>
+
+          <div class="documentation-grid" id="projects-grid"></div>
+        </section>
+
+        <!-- Section 5: Card Video Showcase -->
+        <section class="section-block" id="video-section">
+          <div class="section-header-center">
+            <span class="section-pill-badge">
+              <i class="fa-solid fa-circle-play"></i> Video Tutorial &amp; Demo
+              Proyek
+            </span>
+            <h2 class="section-title">Galeri Video &amp; Pembelajaran</h2>
+            <p class="section-subtitle">
+              Tonton cuplikan demo sistem aplikasi web nyata, studi kasus
+              arsitektur kode, webinar, serta rekaman materi training
+              pemrograman web.
+            </p>
+          </div>
+
+          <div class="videos-grid" id="videos-grid"></div>
+        </section>
+
+        <!-- Section 6: Apa Kata Mereka (Testimoni) -->
+        <section class="section-block" id="testimoni-section">
+          <div class="section-header-center">
+            <span class="section-pill-badge">
+              <i class="fa-solid fa-comments"></i> Ulasan Klien &amp; Siswa
+            </span>
+            <h2 class="section-title">Apa Kata Mereka?</h2>
+            <p class="section-subtitle">
+              Kesan, ulasan jujur, dan testimoni dari para pemilik bisnis yang
+              menggunakan jasa pembuatan website maupun alumni program training
+              pemrograman.
+            </p>
+          </div>
+
+          <div class="testimonials-grid" id="testimonials-grid"></div>
+        </section>
+
+        <!-- Section 7: Kontak & Lokasi Peta (Maps) -->
+        <section class="section-block" id="kontak-section">
+          <div class="section-header-center">
+            <span class="section-pill-badge">
+              <i class="fa-solid fa-map-location-dot"></i> Hubungi &amp; Lokasi
+            </span>
+            <h2 class="section-title">Mari Berdiskusi &amp; Berkolaborasi</h2>
+            <p class="section-subtitle">
+              Punya rencana pembuatan website baru, ingin modernisasi sistem
+              lama, atau butuh pelatihan pemrograman privat? Kirim pesan
+              langsung di bawah ini.
+            </p>
+          </div>
+
+          <div class="contact-maps-grid">
+            <div class="contact-info-col">
+              <div class="contact-meta-cards" id="contact-meta-cards"></div>
+
+              <div class="map-embed-wrapper">
+                <iframe
+                  id="contact-map-iframe"
+                  src=""
+                  width="100%"
+                  height="100%"
+                  style="border: 0"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  title="Lokasi Kantor &amp; Workshop Ibrahim"
+                >
+                </iframe>
+              </div>
+            </div>
+
+            <div class="contact-form-card">
+              <h3 class="contact-form-title">Kirimkan Permintaan Anda</h3>
+              <p class="contact-form-subtitle">
+                Formulir ini akan langsung menghubungkan Anda ke WhatsApp
+                <span id="form-owner-name">Ibrahim</span>.
+              </p>
+
+              <div
+                id="form-success-alert"
+                style="
+                  display: none;
+                  align-items: center;
+                  gap: 10px;
+                  background: rgba(16, 185, 129, 0.15);
+                  border: 1px solid #10b981;
+                  color: #065f46;
+                  padding: 12px 16px;
+                  border-radius: 8px;
+                  margin-bottom: 20px;
+                  font-weight: 600;
+                  font-size: 0.9rem;
+                "
+              >
+                <i class="fa-solid fa-circle-check"></i>
+                <span
+                  >Terima kasih! Pesan Anda siap dikirim melalui WhatsApp.</span
+                >
+              </div>
+
+              <form id="static-contact-form">
+                <div class="form-group-row">
+                  <div class="form-field-group">
+                    <label for="contact-name">Nama Lengkap *</label>
+                    <input
+                      type="text"
+                      id="contact-name"
+                      name="nama"
+                      class="form-control-input"
+                      placeholder="Contoh: Budi Santoso"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-field-group">
+                    <label for="contact-email">Alamat Email *</label>
+                    <input
+                      type="email"
+                      id="contact-email"
+                      name="email"
+                      class="form-control-input"
+                      placeholder="nama@email.com"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group-row">
+                  <div class="form-field-group">
+                    <label for="contact-phone">No. WhatsApp / Telepon</label>
+                    <input
+                      type="tel"
+                      id="contact-phone"
+                      name="telepon"
+                      class="form-control-input"
+                      placeholder="0812xxxxxxx"
+                    />
+                  </div>
+
+                  <div class="form-field-group">
+                    <label for="contact-service">Layanan yang Diminati</label>
+                    <select
+                      id="contact-service"
+                      name="layanan"
+                      class="form-control-input"
+                    >
+                      <option value="Jasa Pembuatan Website">
+                        Jasa Pembuatan Website
+                      </option>
+                      <option value="Training Pemrograman Web">
+                        Training Pemrograman Web
+                      </option>
+                      <option value="Mentoring Privat 1-on-1">
+                        Mentoring Privat 1-on-1
+                      </option>
+                      <option value="Konsultasi &amp; Audit Sistem IT">
+                        Konsultasi &amp; Audit Sistem IT
+                      </option>
+                      <option value="Lainnya">Lainnya</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-field-group">
+                  <label for="contact-message"
+                    >Detail Kebutuhan / Pesan *</label
+                  >
+                  <textarea
+                    id="contact-message"
+                    name="pesan"
+                    rows="4"
+                    class="form-control-input"
+                    placeholder="Tuliskan spesifikasi website, target tanggal selesai, atau pertanyaan materi pelatihan..."
+                    required
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn-contact-submit">
+                  <i class="fa-brands fa-whatsapp"></i> Kirim Pesan via WhatsApp
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 4. Footer -->
+      <footer class="site-footer">
+        <div
+          class="content-container"
+          style="padding-top: 0; padding-bottom: 0"
+        >
+          <div class="footer-top-grid">
+            <div>
+              <div class="footer-brand-title">
+                <div
+                  class="brand-badge-icon"
+                  style="width: 32px; height: 32px; font-size: 0.95rem"
+                >
+                  <i class="fa-solid fa-code"></i>
+                </div>
+                <span id="footer-brand-name">IBRAHIM</span>
+              </div>
+              <p class="footer-brand-desc" id="footer-brand-desc"></p>
+              <div class="footer-social-row" id="footer-social-row"></div>
+            </div>
+
+            <div>
+              <h4 class="footer-col-title">Navigasi Halaman</h4>
+              <ul class="footer-links-list">
+                <li>
+                  <a href="#carousel-banner-wrapper"
+                    ><i class="fa-solid fa-angle-right"></i> Beranda</a
+                  >
+                </li>
+                <li>
+                  <a href="#cv-section"
+                    ><i class="fa-solid fa-angle-right"></i> Curriculum Vitae</a
+                  >
+                </li>
+                <li>
+                  <a href="#layanan-section"
+                    ><i class="fa-solid fa-angle-right"></i> Jasa &amp;
+                    Training</a
+                  >
+                </li>
+                <li>
+                  <a href="#dokumentasi-section"
+                    ><i class="fa-solid fa-angle-right"></i> Dokumentasi
+                    Proyek</a
+                  >
+                </li>
+                <li>
+                  <a href="#video-section"
+                    ><i class="fa-solid fa-angle-right"></i> Galeri Video</a
+                  >
+                </li>
+                <li>
+                  <a href="#testimoni-section"
+                    ><i class="fa-solid fa-angle-right"></i> Apa Kata Mereka</a
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="footer-col-title">Layanan Unggulan</h4>
+              <ul class="footer-links-list" id="footer-services-list"></ul>
+            </div>
+
+            <div>
+              <h4 class="footer-col-title">Kontak &amp; Pengaturan</h4>
+              <ul class="footer-links-list" id="footer-contact-list"></ul>
+            </div>
+          </div>
+
+          <div class="footer-bottom-bar">
+            <p id="footer-copyright"></p>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Floating WhatsApp Button -->
+    <a
+      id="floating-wa-btn"
+      href="https://wa.me/6287799107735"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="floating-wa-btn"
+      title="Konsultasi Cepat via WhatsApp"
+    >
+      <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- Data & Script Interaktif -->
+    <script src="./data/portfolio-data.js"></script>
+    <script src="./script/javascript.js"></script>
+  </body>
+</html>

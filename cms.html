@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel CMS Portofolio - Ibrahim</title>
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="./style/cms.css">
+</head>
+<body>
+
+    <!-- Lock Screen -->
+    <div class="cms-lock-overlay" id="cms-lock-overlay">
+        <div class="cms-lock-card">
+            <div class="cms-lock-icon">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <h1>Panel CMS Portofolio</h1>
+            <p>Masukkan password pemilik untuk mengelola tampilan dan seluruh isi halaman utama.</p>
+            <form id="cms-login-form">
+                <div class="field" style="text-align: left; margin-bottom: 14px;">
+                    <label for="cms-password-input">Password CMS</label>
+                    <input type="password" id="cms-password-input" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fa-solid fa-right-to-bracket"></i> Masuk ke CMS
+                </button>
+                <p id="cms-login-error" style="color: #dc2626; font-size: 0.82rem; margin-top: 10px; display: none;">
+                    Password salah. Silakan coba lagi.
+                </p>
+            </form>
+            <div style="margin-top: 14px;">
+                <a href="./index.html" style="font-size: 0.82rem; color: #64748b; text-decoration: none;">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Portofolio
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main CMS Shell -->
+    <div class="cms-shell">
+        <aside class="cms-sidebar">
+            <div>
+                <div class="cms-brand">
+                    <div class="cms-brand-badge"><i class="fa-solid fa-sliders"></i></div>
+                    <div>
+                        <h2>CMS Portofolio</h2>
+                        <span>GitHub Pages Edition</span>
+                    </div>
+                </div>
+
+                <ul class="cms-nav-list">
+                    <li><button type="button" class="cms-nav-btn active" data-tab="tab-theme"><i class="fa-solid fa-palette"></i> Tampilan &amp; Tema</button></li>
+                    <li><button type="button" class="cms-nav-btn" data-tab="tab-profile"><i class="fa-solid fa-user-pen"></i> Profil &amp; Kontak</button></li>
+                    <li><button type="button" class="cms-nav-btn" data-tab="tab-slides"><i class="fa-solid fa-images"></i> Banner Carousel</button></li>
+                    <li><button type="button" class="cms-nav-btn" data-tab="tab-cv"><i class="fa-solid fa-id-card"></i> CV Digital</button></li>
+                    <li><button type="button" class="cms-nav-btn" data-tab="tab-services"><i class="fa-solid fa-briefcase"></i> Layanan &amp; Training</button></li>
+                    <li><button type="button" class="cms-nav-btn" data-tab="tab-projects"><i class="fa-solid fa-folder-open"></i> Dokumentasi Proyek</button></li>
+                    <li><button type="button" class="cms-nav-btn" data-tab="tab-videos"><i class="fa-solid fa-circle-play"></i> Video Showcase</button></li>
+                    <li><button type="button" class="cms-nav-btn" data-tab="tab-testimonials"><i class="fa-solid fa-comments"></i> Testimoni</button></li>
+                    <li><button type="button" class="cms-nav-btn" data-tab="tab-publish"><i class="fa-brands fa-github"></i> Publish ke GitHub</button></li>
+                </ul>
+            </div>
+
+            <div class="cms-sidebar-actions">
+                <a href="./index.html" target="_blank" class="btn btn-outline" style="width: 100%;">
+                    <i class="fa-solid fa-eye"></i> Lihat Halaman Utama
+                </a>
+                <button type="button" id="cms-logout-btn" class="btn btn-danger" style="width: 100%;">
+                    <i class="fa-solid fa-lock"></i> Kunci CMS
+                </button>
+            </div>
+        </aside>
+
+        <main class="cms-main">
+            <div class="cms-topbar">
+                <div>
+                    <h1>Kelola Konten &amp; Tampilan Portofolio</h1>
+                    <p>Simpan untuk preview instan di browser, lalu Download atau Publish ke GitHub Pages.</p>
+                </div>
+                <div class="cms-topbar-btns">
+                    <button type="button" id="btn-save-preview" class="btn btn-primary">
+                        <i class="fa-solid fa-floppy-disk"></i> Simpan Preview
+                    </button>
+                    <button type="button" id="btn-download-data" class="btn btn-success">
+                        <i class="fa-solid fa-download"></i> Download portfolio-data.js
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 1: Tampilan & Tema -->
+            <section class="cms-tab-panel active" id="tab-theme">
+                <div class="cms-card">
+                    <div class="cms-card-header">
+                        <h2><i class="fa-solid fa-palette"></i> Pengaturan Warna &amp; Tampilan</h2>
+                        <button type="button" id="btn-reset-theme" class="btn btn-outline btn-sm">Reset Warna Default</button>
+                    </div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="theme-primary">Warna Utama (Primary)</label>
+                            <input type="color" id="theme-primary" value="#2563eb">
+                        </div>
+                        <div class="field">
+                            <label for="theme-accent">Warna Aksen (Accent)</label>
+                            <input type="color" id="theme-accent" value="#0284c7">
+                        </div>
+                        <div class="field">
+                            <label for="theme-sidebar">Warna Latar Sidebar</label>
+                            <input type="color" id="theme-sidebar" value="#0f172a">
+                        </div>
+                        <div class="field">
+                            <label for="theme-header">Warna Latar Header Atas</label>
+                            <input type="color" id="theme-header" value="#0f172a">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: Profil & Kontak -->
+            <section class="cms-tab-panel" id="tab-profile">
+                <div class="cms-card">
+                    <div class="cms-card-header">
+                        <h2><i class="fa-solid fa-user-pen"></i> Identitas, Foto &amp; Bio</h2>
+                    </div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="prof-name">Nama Lengkap</label>
+                            <input type="text" id="prof-name">
+                        </div>
+                        <div class="field">
+                            <label for="prof-brand">Teks Logo Header</label>
+                            <input type="text" id="prof-brand">
+                        </div>
+                        <div class="field">
+                            <label for="prof-title">Jabatan / Status Mahasiswa</label>
+                            <input type="text" id="prof-title">
+                        </div>
+                        <div class="field">
+                            <label for="prof-status">Status Ketersediaan</label>
+                            <input type="text" id="prof-status">
+                        </div>
+                        <div class="field form-full">
+                            <label>Foto Profil / Avatar</label>
+                            <div class="avatar-preview-row">
+                                <img id="prof-avatar-preview" src="./assets/avatar.jpg" alt="Avatar" class="avatar-preview-img">
+                                <div style="flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 8px;">
+                                    <input type="text" id="prof-avatar-url" placeholder="URL gambar atau ./assets/avatar.jpg">
+                                    <input type="file" id="prof-avatar-file" accept="image/*">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="field form-full">
+                            <label for="prof-bio">Ringkasan Bio (CV Section)</label>
+                            <textarea id="prof-bio" rows="3"></textarea>
+                        </div>
+                        <div class="field form-full">
+                            <label for="prof-footer-about">Deskripsi Singkat Footer</label>
+                            <textarea id="prof-footer-about" rows="2"></textarea>
+                        </div>
+                        <div class="field">
+                            <label for="prof-cv-url">Link / File Unduh CV</label>
+                            <input type="text" id="prof-cv-url">
+                        </div>
+                        <div class="field">
+                            <label for="prof-copyright">Teks Copyright Footer</label>
+                            <input type="text" id="prof-copyright">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cms-card">
+                    <div class="cms-card-header">
+                        <h2><i class="fa-solid fa-address-book"></i> Kontak, Maps &amp; Media Sosial</h2>
+                    </div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="prof-email">Email</label>
+                            <input type="email" id="prof-email">
+                        </div>
+                        <div class="field">
+                            <label for="prof-phone">No. Telepon Tampil</label>
+                            <input type="text" id="prof-phone">
+                        </div>
+                        <div class="field">
+                            <label for="prof-wa">Nomor WhatsApp (awalan 62...)</label>
+                            <input type="text" id="prof-wa">
+                        </div>
+                        <div class="field">
+                            <label for="prof-location">Lokasi</label>
+                            <input type="text" id="prof-location">
+                        </div>
+                        <div class="field">
+                            <label for="prof-hours">Jam Konsultasi</label>
+                            <input type="text" id="prof-hours">
+                        </div>
+                        <div class="field">
+                            <label for="prof-github">URL GitHub</label>
+                            <input type="url" id="prof-github">
+                        </div>
+                        <div class="field">
+                            <label for="prof-linkedin">URL LinkedIn</label>
+                            <input type="url" id="prof-linkedin">
+                        </div>
+                        <div class="field">
+                            <label for="prof-instagram">URL Instagram</label>
+                            <input type="url" id="prof-instagram">
+                        </div>
+                        <div class="field">
+                            <label for="prof-youtube">URL YouTube</label>
+                            <input type="url" id="prof-youtube">
+                        </div>
+                        <div class="field form-full">
+                            <label for="prof-maps">URL Embed Google Maps (src iframe)</label>
+                            <input type="text" id="prof-maps">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cms-card">
+                    <div class="cms-card-header">
+                        <h2><i class="fa-solid fa-chart-simple"></i> 4 Statistik Kunci CV</h2>
+                    </div>
+                    <div class="cms-item-list" id="stats-editor-list"></div>
+                </div>
+            </section>
+
+            <!-- TAB 3: Banner Carousel -->
+            <section class="cms-tab-panel" id="tab-slides">
+                <div class="cms-card">
+                    <div class="cms-card-header">
+                        <h2><i class="fa-solid fa-images"></i> Kelola Slide Banner Carousel</h2>
+                        <button type="button" id="btn-add-slide" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Tambah Slide</button>
+                    </div>
+                    <div class="cms-item-list" id="slides-editor-list"></div>
+                </div>
+            </section>
+
+            <!-- TAB 4: CV Digital -->
+            <section class="cms-tab-panel" id="tab-cv">
+                <div class="cms-card">
+                    <div class="cms-card-header">
+                        <h2><i class="fa-solid fa-briefcase"></i> Pengalaman Kerja</h2>
+                        <button type="button" id="btn-add-exp" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Tambah Pengalaman</button>
+                    </div>
+                    <div class="cms-item-list" id="exp-editor-list"></div>
+                </div>
+
+                <div class="cms-card">
+                    <div class="cms-card-header">
+                        <h2><i class="fa-solid fa-graduation-cap"></i> Riwayat Pendidikan</h2>
+                        <button type="button" id="btn-add-edu" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Tambah Pendidikan</button>
+                    </div>
+                    <div class="cms-item-list" id="edu-editor-list"></div>
+                </div>
+
+                <div class="cms-card">
+                    <div class="cms-card-header">
+                        <h2><i class="fa-solid fa-gears"></i> Keahlian Teknis (Skill)</h2>
+                        <button type="button" id="btn-add-skill" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Tambah Skill</button>
+                    </div>
+                    <div class="cms-item-list" id="skill-editor-list"></div>
+                </div>
+
+                <div class="cms-card">
+                    <div class="cms-card-header">
+                        <h2><i class="fa-solid fa-certificate"></i> Sertifikasi Profesional</h2>
+                        <button type="button" id="btn-add-cert" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Tambah Sertifikasi</button>
+                    </div>
+                    <div class="cms-item-list" id="cert-editor-list"></div>
+                </div>
+            </section>
+
+            <!-- TAB 5: Layanan -->
+            <section class="cms-tab-panel" id="tab-services">
+                <div class="cms-card">
+                    <div class="cms-card-header">
+                        <h2><i class="fa-solid fa-briefcase"></i> Kelola Layanan Website &amp; Training</h2>
+                        <button type="button" id="btn-add-service" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Tambah Layanan</button>
+                    </div>
+                    <div class="cms-item-list" id="services-editor-list"></div>
+                </div>
+            </section>
+
+            <!-- TAB 6: Dokumentasi Proyek -->
+            <section class="cms-tab-panel" id="tab-projects">
+                <div class="cms-card">
+                    <div class="cms-card-header">
+                        <h2><i class="fa-solid fa-folder-open"></i> Kelola Card Dokumentasi Proyek</h2>
+                        <button type="button" id="btn-add-project" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Tambah Proyek</button>
+                    </div>
+                    <div class="cms-item-list" id="projects-editor-list"></div>
+                </div>
+            </section>
+
+            <!-- TAB 7: Video Showcase -->
+            <section class="cms-tab-panel" id="tab-videos">
+                <div class="cms-card">
+                    <div class="cms-card-header">
+                        <h2><i class="fa-solid fa-circle-play"></i> Kelola Video Showcase</h2>
+                        <button type="button" id="btn-add-video" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Tambah Video</button>
+                    </div>
+                    <div class="info-banner">
+                        <i class="fa-solid fa-circle-info"></i> Anda bisa menempelkan link YouTube biasa (misal <code>https://www.youtube.com/watch?v=...</code> atau <code>https://youtu.be/...</code>); CMS akan otomatis mengubahnya ke format embed.
+                    </div>
+                    <div class="cms-item-list" id="videos-editor-list"></div>
+                </div>
+            </section>
+
+            <!-- TAB 8: Testimoni -->
+            <section class="cms-tab-panel" id="tab-testimonials">
+                <div class="cms-card">
+                    <div class="cms-card-header">
+                        <h2><i class="fa-solid fa-comments"></i> Kelola Testimoni Klien &amp; Alumni</h2>
+                        <button type="button" id="btn-add-testi" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Tambah Testimoni</button>
+                    </div>
+                    <div class="cms-item-list" id="testimonials-editor-list"></div>
+                </div>
+            </section>
+
+            <!-- TAB 9: Publish ke GitHub -->
+            <section class="cms-tab-panel" id="tab-publish">
+                <div class="cms-card">
+                    <div class="cms-card-header">
+                        <h2><i class="fa-brands fa-github"></i> Publish Permanen ke GitHub Pages</h2>
+                    </div>
+                    <div class="info-banner">
+                        <strong>Cara Kerja di GitHub Pages:</strong><br>
+                        1. Klik <strong>Simpan Preview</strong> untuk melihat perubahan langsung di browser Anda.<br>
+                        2. Untuk memperbarui situs publik (agar dosen/pengunjung lain melihat perubahan), Anda bisa <strong>Download <code>portfolio-data.js</code></strong> lalu upload ke folder <code>data/</code> di repository GitHub Anda, <strong>ATAU</strong> isi form di bawah untuk push otomatis via GitHub API.
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="gh-owner">Username GitHub</label>
+                            <input type="text" id="gh-owner" placeholder="contoh: betawidesign007">
+                        </div>
+                        <div class="field">
+                            <label for="gh-repo">Nama Repository</label>
+                            <input type="text" id="gh-repo" placeholder="contoh: portofolio-ibrahim">
+                        </div>
+                        <div class="field">
+                            <label for="gh-branch">Branch</label>
+                            <input type="text" id="gh-branch" value="main">
+                        </div>
+                        <div class="field">
+                            <label for="gh-token">GitHub Personal Access Token (PAT)</label>
+                            <input type="password" id="gh-token" placeholder="ghp_xxxxxxxxxxxx">
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;">
+                        <button type="button" id="btn-github-publish" class="btn btn-primary">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Publish Langsung ke GitHub
+                        </button>
+                        <button type="button" id="btn-reset-all" class="btn btn-danger">
+                            <i class="fa-solid fa-rotate-left"></i> Reset Semua ke Data Awal
+                        </button>
+                    </div>
+                    <p id="gh-publish-status" style="margin-top: 12px; font-size: 0.86rem; color: #334155;"></p>
+                </div>
+
+                <div class="cms-card">
+                    <div class="cms-card-header">
+                        <h2><i class="fa-solid fa-key"></i> Ubah Password CMS (Lokal Browser)</h2>
+                    </div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="cms-new-password">Password Baru</label>
+                            <input type="password" id="cms-new-password" placeholder="Minimal 4 karakter">
+                        </div>
+                        <div class="field" style="justify-content: flex-end;">
+                            <button type="button" id="btn-change-password" class="btn btn-outline">
+                                <i class="fa-solid fa-shield-halved"></i> Simpan Password Baru
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="cms-toast" id="cms-toast">
+        <i class="fa-solid fa-circle-check" style="color: #34d399;"></i>
+        <span id="cms-toast-text">Perubahan disimpan!</span>
+    </div>
+
+    <script src="./data/portfolio-data.js"></script>
+    <script src="./script/cms.js"></script>
+</body>
+</html>
