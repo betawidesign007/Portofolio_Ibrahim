@@ -651,9 +651,9 @@
     <!-- Data & Script Interaktif (Cache-buster agar perangkat lain selalu mendapat data terbaru) -->
     <script>
       (function () {
-        var src = './data/portfolio-data.js';
-        if (location.protocol.indexOf('http') === 0) {
-          src += '?v=' + Date.now();
+        var src = "./data/portfolio-data.js";
+        if (location.protocol.indexOf("http") === 0) {
+          src += "?v=" + Date.now();
         }
         document.write('<script src="' + src + '"><\/script>');
       })();
