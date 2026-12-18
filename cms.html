@@ -80,11 +80,11 @@
             <div class="cms-topbar">
                 <div>
                     <h1>Kelola Konten &amp; Tampilan Portofolio</h1>
-                    <p>Simpan untuk preview instan di browser, lalu Download atau Publish ke GitHub Pages.</p>
+                    <p id="gh-sync-badge">Perubahan akan otomatis tersinkron ke GitHub Pages jika Token sudah diatur.</p>
                 </div>
                 <div class="cms-topbar-btns">
                     <button type="button" id="btn-save-preview" class="btn btn-primary">
-                        <i class="fa-solid fa-floppy-disk"></i> Simpan Preview
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Simpan &amp; Sync Semua Perangkat
                     </button>
                     <button type="button" id="btn-download-data" class="btn btn-success">
                         <i class="fa-solid fa-download"></i> Download portfolio-data.js
@@ -350,11 +350,15 @@
                             <label for="gh-token">GitHub Personal Access Token (PAT)</label>
                             <input type="password" id="gh-token" placeholder="ghp_xxxxxxxxxxxx">
                         </div>
+                        <div class="field form-full" style="flex-direction: row; align-items: center; gap: 8px;">
+                            <input type="checkbox" id="gh-remember-token" checked style="width: auto;">
+                            <label for="gh-remember-token" style="margin: 0; cursor: pointer;">Simpan Token di browser laptop ini agar tombol <strong>Simpan &amp; Sync</strong> otomatis memperbarui semua perangkat</label>
+                        </div>
                     </div>
 
                     <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;">
                         <button type="button" id="btn-github-publish" class="btn btn-primary">
-                            <i class="fa-solid fa-cloud-arrow-up"></i> Publish Langsung ke GitHub
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Simpan Koneksi &amp; Publish Sekarang
                         </button>
                         <button type="button" id="btn-reset-all" class="btn btn-danger">
                             <i class="fa-solid fa-rotate-left"></i> Reset Semua ke Data Awal

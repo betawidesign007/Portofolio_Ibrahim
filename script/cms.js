@@ -559,10 +559,46 @@
         return `window.DEFAULT_PORTFOLIO_DATA = ${JSON.stringify(state, null, 4)};\n`;
     }
 
+    function updateSyncBadge() {
+        const badge = document.getElementById('gh-sync-badge');
+        if (!badge) return;
+        const owner = document.getElementById('gh-owner').value.trim();
+        const repo = document.getElementById('gh-repo').value.trim();
+        const token = document.getElementById('gh-token').value.trim();
+        if (owner && repo && token) {
+            badge.innerHTML = `<span style="color:#059669; font-weight:600;"><i class="fa-solid fa-circle-check"></i> Auto-Sync GitHub Aktif (${esc(owner)}/${esc(repo)})</span> — Klik Simpan untuk memperbarui semua perangkat.`;
+        } else {
+            badge.innerHTML = `<span style="color:#d97706; font-weight:600;"><i class="fa-solid fa-triangle-exclamation"></i> Mode Preview Lokal</span> — Isi Token di tab <strong>Publish ke GitHub</strong> agar perubahan otomatis tampil di HP &amp; perangkat lain.`;
+        }
+    }
+
+    function detectGitHubRepoFromLocation() {
+        const host = window.location.hostname || '';
+        if (host.endsWith('.github.io')) {
+            const owner = host.split('.')[0];
+            const pathParts = window.location.pathname.split('/').filter(Boolean);
+            const repo = pathParts.length > 0 && !pathParts[0].includes('.') ? pathParts[0] : host;
+            return { owner, repo };
+        }
+        return null;
+    }
+
     function savePreview() {
         collectThemeAndProfile();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         showToast('Preview tersimpan! Buka index.html untuk melihat hasilnya.');
+    }
+
+    async function saveAndSync() {
+        savePreview();
+        const owner = document.getElementById('gh-owner').value.trim();
+        const repo = document.getElementById('gh-repo').value.trim();
+        const token = document.getElementById('gh-token').value.trim();
+        if (owner && repo && token) {
+            await publishToGitHub();
+        } else {
+            showToast('Tersimpan di laptop. Atur Token di tab Publish ke GitHub untuk sync ke HP.');
+        }
     }
 
     function downloadPortfolioDataJs() {
@@ -593,7 +629,14 @@
             return;
         }
 
-        localStorage.setItem(GH_CFG_KEY, JSON.stringify({ owner, repo, branch }));
+        const rememberToken = document.getElementById('gh-remember-token').checked;
+        localStorage.setItem(GH_CFG_KEY, JSON.stringify({
+            owner,
+            repo,
+            branch,
+            token: rememberToken ? token : ''
+        }));
+        updateSyncBadge();
         savePreview();
 
         statusEl.textContent = 'Mengirim perubahan ke GitHub...';
@@ -737,7 +780,7 @@
         renderTestimonialsEditor();
         initAddButtons();
 
-        document.getElementById('btn-save-preview').addEventListener('click', savePreview);
+        document.getElementById('btn-save-preview').addEventListener('click', saveAndSync);
         document.getElementById('btn-download-data').addEventListener('click', downloadPortfolioDataJs);
         document.getElementById('btn-github-publish').addEventListener('click', publishToGitHub);
         document.getElementById('btn-reset-all').addEventListener('click', function () {
@@ -757,9 +800,12 @@
 
         try {
             const ghCfg = JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}');
-            if (ghCfg.owner) document.getElementById('gh-owner').value = ghCfg.owner;
-            if (ghCfg.repo) document.getElementById('gh-repo').value = ghCfg.repo;
+            const detected = detectGitHubRepoFromLocation();
+            document.getElementById('gh-owner').value = ghCfg.owner || (detected ? detected.owner : '');
+            document.getElementById('gh-repo').value = ghCfg.repo || (detected ? detected.repo : '');
             if (ghCfg.branch) document.getElementById('gh-branch').value = ghCfg.branch;
+            if (ghCfg.token) document.getElementById('gh-token').value = ghCfg.token;
         } catch (err) { /* ignore */ }
+        updateSyncBadge();
     });
 })();

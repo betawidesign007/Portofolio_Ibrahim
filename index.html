@@ -648,8 +648,16 @@
       <i class="bi bi-whatsapp"></i>
     </a>
 
-    <!-- Data & Script Interaktif -->
-    <script src="./data/portfolio-data.js"></script>
+    <!-- Data & Script Interaktif (Cache-buster agar perangkat lain selalu mendapat data terbaru) -->
+    <script>
+      (function () {
+        var src = './data/portfolio-data.js';
+        if (location.protocol.indexOf('http') === 0) {
+          src += '?v=' + Date.now();
+        }
+        document.write('<script src="' + src + '"><\/script>');
+      })();
+    </script>
     <script src="./script/javascript.js"></script>
   </body>
 </html>
